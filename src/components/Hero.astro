@@ -1,5 +1,15 @@
 ---
+/**
+ * Primeira tela: a foto do ateliê com três palavras lado a lado.
+ * "Estamparia" é o centro e leva o roxo da marca.
+ */
 import Icon from './Icon.astro';
+
+const pillars = [
+  { word: 'Criação', text: ['Transformamos', 'ideias em estampas.'], cta: true },
+  { word: 'Estamparia', text: ['Tecnologia e precisão', 'em cada detalhe.'], main: true },
+  { word: 'Produção', text: ['Qualidade e', 'entrega no prazo.'] },
+];
 ---
 
 <section class="hero" id="topo" aria-labelledby="hero-title">
@@ -15,38 +25,41 @@ import Icon from './Icon.astro';
     />
   </picture>
 
-  <p class="legend hero__corner hero__corner--tl">Estamparia<br />personalizada</p>
-  <p class="legend hero__corner hero__corner--tr">Yasmin<br />&amp; Gabriel</p>
+  <h1 class="sr-only" id="hero-title">DUO Personalizados: criação, estamparia e produção</h1>
 
-  <div class="hero__base wrap">
-    <h1 class="hero__title" id="hero-title">
-      <span class="serif hero__word">Estamparia</span>
-      <span class="script hero__script">do seu jeito</span>
-    </h1>
-
-    <div class="hero__side">
-      <p class="lede">
-        Estampas personalizadas para pessoas, grupos e marcas. Da criação da arte à peça
-        estampada, com atendimento direto de Yasmin e Gabriel.
-      </p>
-      <div class="hero__ctas">
-        <a class="btn" href="/arara">
-          <span>Ver a arara</span>
-          <Icon name="arrow-right" />
-        </a>
-        <a class="btn btn--ghost" href="#pedido">Pedir orçamento</a>
-      </div>
-    </div>
+  <div class="hero__row wrap">
+    {
+      pillars.map((p, i) => (
+        <div class:list={['pillar', { 'pillar--main': p.main }]} style={`--d:${i}`}>
+          <p class="serif pillar__word" aria-hidden="true">
+            {p.word}<span class="pillar__dot">.</span>
+          </p>
+          <div class="pillar__foot">
+            <p class="pillar__text">
+              {p.text[0]}
+              <br />
+              {p.text[1]}
+            </p>
+            {p.cta && (
+              <a class="pillar__go" href="#pedido" aria-label="Pedir orçamento">
+                <Icon name="arrow-right" />
+              </a>
+            )}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    min-height: max(40rem, 100svh);
+    min-height: max(38rem, 100svh);
     display: grid;
-    align-items: end;
-    padding-block: calc(var(--nav-h) + var(--nav-top) + 6rem) clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+    padding-top: calc(var(--nav-h) + var(--nav-top) + clamp(4rem, 14vh, 9rem));
+    padding-bottom: 3rem;
     overflow: hidden;
     isolation: isolate;
   }
@@ -63,17 +76,17 @@ import Icon from './Icon.astro';
   }
   .hero__photo img {
     object-fit: cover;
-    object-position: 54% 30%;
+    object-position: 52% 40%;
     animation: hero-in 2.4s var(--ease-out) both;
   }
-  /* escurece só onde o texto mora: base e canto esquerdo */
+  /* sombra no topo, onde as palavras moram, e na base para emendar com a próxima seção */
   .hero__photo::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(11 8 9 / 0.5) 0%, rgb(11 8 9 / 0) 22%),
-      linear-gradient(0deg, rgb(11 8 9 / 0.96) 0%, rgb(11 8 9 / 0.7) 26%, rgb(11 8 9 / 0) 58%);
+      linear-gradient(180deg, rgb(11 8 9 / 0.78) 0%, rgb(11 8 9 / 0.42) 34%, rgb(11 8 9 / 0) 58%),
+      linear-gradient(0deg, rgb(11 8 9 / 0.9) 0%, rgb(11 8 9 / 0) 22%);
   }
   @keyframes hero-in {
     from {
@@ -82,109 +95,116 @@ import Icon from './Icon.astro';
     }
   }
 
-  .hero__corner {
-    position: absolute;
-    top: calc(var(--nav-h) + var(--nav-top) + 1.75rem);
-    animation: fade 1.2s var(--ease-out) 0.9s both;
-  }
-  .hero__corner--tl {
-    left: var(--gutter);
-  }
-  .hero__corner--tr {
-    right: var(--gutter);
-    text-align: right;
-  }
-
-  .hero__base {
+  .hero__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 2rem 3rem;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 2rem clamp(1.5rem, 3vw, 3rem);
   }
-
-  .hero__title {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    font-size: inherit;
+  .pillar {
+    display: grid;
+    align-content: start;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    animation: rise 1.2s var(--ease-out) both;
+    animation-delay: calc(0.3s + var(--d) * 0.15s);
   }
-  .hero__word {
-    display: block;
-    font-size: clamp(4.2rem, 13.4vw, 13.5rem);
-    margin-left: -0.04em;
+  .pillar__word {
+    font-size: clamp(2.8rem, 5.9vw, 6.5rem);
     color: var(--bone);
-    animation: rise 1.3s var(--ease-out) 0.25s both;
+    white-space: nowrap;
+    text-shadow: 0 2px 30px rgb(11 8 9 / 0.45);
   }
-  /* o script atravessa o topo da serifa, como no pôster */
-  .hero__script {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(2.8rem, 6.6vw, 6.75rem);
-    margin: 0 0 -0.42em 0.18em;
-    transform: rotate(-5deg);
-    transform-origin: left bottom;
-    text-shadow: 0 2px 24px rgb(11 8 9 / 0.6);
-    padding-right: 0.3em;
-    clip-path: inset(-20% 100% -40% -10%);
-    animation: write 1.6s var(--ease-in-out) 1s forwards;
+  .pillar__dot {
+    color: var(--lilas);
   }
-
-  .hero__side {
-    display: grid;
-    gap: 1.5rem;
-    padding-bottom: 0.6rem;
-    animation: fade 1.2s var(--ease-out) 1.2s both;
+  .pillar--main .pillar__word {
+    color: var(--lilas);
   }
-  .hero__ctas {
+  .pillar--main .pillar__dot {
+    color: var(--lilas);
+  }
+  .pillar__foot {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 4rem);
+  }
+  .pillar__text {
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.35;
+    color: var(--bone);
+  }
+  .pillar__go {
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 2.5rem;
+    border: 1.5px solid var(--bone);
+    border-radius: 999px;
+    color: var(--bone);
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .pillar__go :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .pillar__go:hover {
+    background: var(--lilas);
+    border-color: var(--lilas);
+    color: var(--ink);
+  }
+  .pillar__go:focus-visible {
+    outline: 2px solid var(--lilas);
+    outline-offset: 3px;
   }
 
   @keyframes rise {
     from {
-      transform: translateY(0.5em);
+      transform: translateY(0.6em);
       opacity: 0;
     }
-  }
-  @keyframes write {
-    to {
-      clip-path: inset(-20% -10% -40% -10%);
-    }
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-  }
-  :global(.rm) .hero__script {
-    clip-path: none;
-    animation: none;
   }
 
-  @media (max-width: 62rem) {
-    .hero__base {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 40rem) {
+  /* celular: as três palavras empilhadas, sobre a camiseta */
+  @media (max-width: 48rem) {
     .hero {
-      padding-top: calc(var(--nav-h) + var(--nav-top) + 4.5rem);
+      align-items: end;
+      padding-top: calc(var(--nav-h) + var(--nav-top) + 3rem);
     }
     .hero__photo img {
-      object-position: 50% 25%;
+      object-position: 50% 30%;
     }
     .hero__photo::after {
       background:
-        linear-gradient(180deg, rgb(11 8 9 / 0.55) 0%, rgb(11 8 9 / 0) 20%),
-        linear-gradient(0deg, rgb(11 8 9 / 0.97) 0%, rgb(11 8 9 / 0.8) 38%, rgb(11 8 9 / 0) 66%);
+        linear-gradient(180deg, rgb(11 8 9 / 0.5) 0%, rgb(11 8 9 / 0) 22%),
+        linear-gradient(0deg, rgb(11 8 9 / 0.96) 0%, rgb(11 8 9 / 0.78) 45%, rgb(11 8 9 / 0) 75%);
     }
-    .hero__corner {
-      top: calc(var(--nav-h) + var(--nav-top) + 1rem);
+    .hero__row {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
     }
-    .hero__ctas .btn {
-      flex: 1 1 12rem;
+    .pillar {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: 1rem;
+    }
+    .pillar__word {
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+    }
+    .pillar__foot {
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .pillar__text {
+      font-size: 0.92rem;
+      padding-bottom: 0.2em;
+    }
+    .pillar__go {
+      width: 2.75rem;
+      height: 2.75rem;
+      flex: none;
     }
   }
 </style>
