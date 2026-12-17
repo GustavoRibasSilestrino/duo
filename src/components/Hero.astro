@@ -57,9 +57,10 @@ const pillars = [
     position: relative;
     min-height: max(38rem, 100svh);
     display: grid;
-    align-items: start;
-    padding-top: calc(var(--nav-h) + var(--nav-top) + clamp(4rem, 14vh, 9rem));
-    padding-bottom: 3rem;
+    align-items: center;
+    /* bloco exatamente no meio da tela; a navbar flutua por cima, longe dele */
+    padding-top: 0;
+    padding-bottom: 0;
     overflow: hidden;
     isolation: isolate;
   }
@@ -85,7 +86,8 @@ const pillars = [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(11 8 9 / 0.78) 0%, rgb(11 8 9 / 0.42) 34%, rgb(11 8 9 / 0) 58%),
+      linear-gradient(180deg, rgb(11 8 9 / 0.55) 0%, rgb(11 8 9 / 0) 18%),
+      linear-gradient(180deg, transparent 28%, rgb(11 8 9 / 0.5) 42%, rgb(11 8 9 / 0.5) 62%, transparent 76%),
       linear-gradient(0deg, rgb(11 8 9 / 0.9) 0%, rgb(11 8 9 / 0) 22%);
   }
   @keyframes hero-in {
@@ -172,6 +174,7 @@ const pillars = [
     .hero {
       align-items: end;
       padding-top: calc(var(--nav-h) + var(--nav-top) + 3rem);
+      padding-bottom: 3rem;
     }
     .hero__photo img {
       object-position: 50% 30%;
