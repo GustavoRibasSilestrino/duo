@@ -34,7 +34,8 @@ O fluxo real é: o cliente conta a ideia, a DUO responde por WhatsApp com orçam
 - Títulos com as fontes do pôster "Stuck in the void": script (Great Vibes) cruzando serifa condensada em caixa alta (Instrument Serif). Texto em Hanken Grotesk.
 - Navbar flutuante de vidro preto fosco, inspirada na de userondo.com.br.
 - Slogan, exatamente: "2 corações, 2 objetivos, 1 propósito".
-- Tom: profissional, com destaque na confecção, sem perder o lado pessoal do casal.
+- Tom: profissional, com destaque na estampa, sem perder o lado pessoal do casal.
+- A DUO é uma **estamparia**: não confecciona as peças, só faz as estampas (correção do usuário em 2026-12-17). Nunca dizer que a DUO costura, corta ou confecciona.
 - Quer animações, mas sem atrapalhar a leitura no celular.
 
 ## Evidence on Hand

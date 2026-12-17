@@ -5,51 +5,50 @@ const details = [
     w: 908,
     h: 1000,
     cx: 50,
-    cy: 9,
+    cy: 33,
     zoom: 300,
-    title: 'Gola canelada',
-    text: 'Com a etiqueta DUO costurada por dentro.',
+    title: 'DUO no peito',
+    text: 'O logo estampado no centro, com a estrela logo abaixo.',
+  },
+  {
+    img: '/pecas/duo-02.webp',
+    w: 920,
+    h: 1000,
+    cx: 50,
+    cy: 30,
+    zoom: 300,
+    title: 'Café sobre areia',
+    text: 'A mesma arte em tom escuro, na camiseta clara.',
   },
   {
     img: '/pecas/duo-04.webp',
     w: 958,
     h: 1000,
-    cx: 22,
-    cy: 20,
-    zoom: 260,
-    title: 'Vivo contrastante',
-    text: 'Uma linha areia que corre do pescoço até a manga.',
-  },
-  {
-    img: '/pecas/duo-05.webp',
-    w: 891,
-    h: 1000,
-    cx: 74,
-    cy: 62,
-    zoom: 240,
-    title: 'Recortes em duas cores',
-    text: 'Painéis laterais em onda, do ombro até a barra.',
+    cx: 50,
+    cy: 29,
+    zoom: 340,
+    title: 'Só o nome',
+    text: 'Pequeno e centralizado, para quem prefere menos.',
   },
 ];
 
 const steps = [
-  { n: 'I', title: 'Você conta a ideia', text: 'Pelo WhatsApp: o que quer, para quem e quantas peças.' },
+  { n: 'I', title: 'Você conta a ideia', text: 'Pelo WhatsApp: o que quer estampar, em qual peça e quantas.' },
   { n: 'II', title: 'A gente desenha', text: 'A arte e as cores chegam para você aprovar antes de tudo.' },
-  { n: 'III', title: 'Mão na massa', text: 'A confecção começa só depois do seu ok.' },
+  { n: 'III', title: 'Mão na massa', text: 'A estampa só sai depois do seu ok.' },
   { n: 'IV', title: 'Pronta para vestir', text: 'A entrega a gente combina direto com você.' },
 ];
 ---
 
-<section class="conf" id="confeccao" aria-labelledby="conf-title">
+<section class="conf" id="estampa" aria-labelledby="conf-title">
   <div class="wrap">
     <header class="conf__head">
       <h2 class="conf__title" id="conf-title" data-reveal>
         <span class="serif conf__word">Peça por peça</span>
-        <span class="script conf__script">a gente faz</span>
+        <span class="script conf__script">a gente estampa</span>
       </h2>
       <p class="lede" data-reveal style="--d:1">
-        Cada camiseta da DUO é pensada para quem vai vestir: o corte, os recortes, as cores e o acabamento. Chegue
-        perto.
+        Cada estampa da DUO é pensada para quem vai vestir: a arte, as cores e o lugar certo na peça. Chegue perto.
       </p>
     </header>
 
@@ -195,7 +194,7 @@ const steps = [
   }
   .step__n {
     font-size: 3.2rem;
-    color: var(--rosa);
+    color: var(--lilas);
     line-height: 1;
   }
   .step__title {

@@ -12,7 +12,7 @@ import { shirts } from '../config/site';
     </h2>
     <div class="teaser__side" data-reveal style="--d:1">
       <p class="lede">
-        Peças reais que a DUO já confeccionou. Gostou de uma? Dá para pedir igual ou com a sua cara.
+        Peças reais que a DUO já estampou. Gostou de uma? Dá para pedir igual ou com a sua cara.
       </p>
       <a class="btn" href="/arara">
         <span>Abrir a arara</span>
@@ -28,7 +28,7 @@ import { shirts } from '../config/site';
         shirts.map((s, i) => (
           <li class="rail__item" style={`--i:${i}`}>
             <Hanger class="rail__hanger" />
-            <img src={s.image} width={s.width} height={s.height} alt={s.name} loading="lazy" decoding="async" />
+            <img src={s.image} width={s.width} height={s.height} alt={s.name} loading="eager" decoding="async" />
           </li>
         ))
       }
@@ -122,13 +122,26 @@ import { shirts } from '../config/site';
     width: 100%;
     height: auto;
     filter: drop-shadow(0 26px 22px rgb(40 24 20 / 0.32));
-    transition: transform 0.8s var(--ease-out);
+    transition:
+      transform 0.7s var(--ease-out),
+      filter 0.5s var(--ease-out);
   }
-  .rail:hover .rail__item {
-    transform: rotate(calc((var(--i) - 2) * 1.2deg));
+  /* a camiseta sob o mouse cresce e acende; as outras apagam */
+  .rail__item {
+    position: relative;
   }
-  .rail__item:hover img {
-    transform: translateY(-4px) scale(1.03);
+  .rail__item img {
+    transform-origin: 50% 8%;
+  }
+  .rail__row:hover .rail__item img {
+    filter: brightness(0.7) saturate(0.55) drop-shadow(0 20px 18px rgb(40 24 20 / 0.2));
+  }
+  .rail__row .rail__item:hover {
+    z-index: 2;
+  }
+  .rail__row .rail__item:hover img {
+    filter: brightness(1.04) drop-shadow(0 40px 34px rgb(40 24 20 / 0.45));
+    transform: translateY(-6px) scale(1.16);
   }
   .rail:focus-visible {
     outline-offset: -6px;

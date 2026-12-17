@@ -51,7 +51,7 @@ if (stage && scene && data.length) {
       if (sel !== null) {
         if (i === sel) {
           ry = FRONT_RY;
-          tz = W * 0.42;
+          tz = W * 0.6;
         } else if (i > sel) {
           x += W * 0.62;
         } else {
@@ -76,6 +76,7 @@ if (stage && scene && data.length) {
     layout(active);
     void scene!.offsetWidth;
     pieces.forEach((p) => (p.style.transition = ''));
+    spot();
   }
 
   function nearest(clientX: number): number {
@@ -120,6 +121,12 @@ if (stage && scene && data.length) {
     if (st) st.textContent = '';
   }
 
+  /** Leva a luz da parede para trás da peça escolhida. */
+  function spot() {
+    const x = centers[active];
+    if (x !== undefined) stage!.style.setProperty('--spot-x', `${Math.round(x)}px`);
+  }
+
   function setActive(i: number) {
     i = (i + n) % n;
     if (i === active) return;
@@ -127,6 +134,7 @@ if (stage && scene && data.length) {
     pieces.forEach((p, k) => p.setAttribute('aria-pressed', String(k === i)));
     layout(active);
     render();
+    spot();
   }
 
   /* ---------- entrada: as peças chegam deslizando pelo cano ---------- */

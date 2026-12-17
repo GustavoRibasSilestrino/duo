@@ -8,7 +8,7 @@ export const site = {
   short: 'DUO',
   slogan: '2 corações, 2 objetivos, 1 propósito',
   description:
-    'Confecção de camisetas personalizadas, do seu jeito. Veja as peças que a DUO já fez e peça a sua pelo WhatsApp. DUO Personalizados, de Yasmin e Gabriel.',
+    'Estampas personalizadas em camisetas, ecobags, bolsas e copos, do seu jeito. Veja as peças que a DUO já estampou e peça a sua pelo WhatsApp. DUO Personalizados, de Yasmin e Gabriel.',
   year: 2026,
 
   /** PREENCHA: WhatsApp com DDD. Pode ter máscara. Exemplo: '11 91234-5678'. */
@@ -26,7 +26,7 @@ export const products = ['Camiseta', 'Ecobag', 'Bolsa', 'Copo'] as const;
 export const sizes = ['P', 'M', 'G', 'GG', 'XG'] as const;
 
 /**
- * Camisetas que a DUO já fez, na ordem em que aparecem na arara.
+ * Camisetas que a DUO já estampou, na ordem em que aparecem na arara.
  * Para trocar ou acrescentar: coloque a foto (fundo transparente, .webp ou .png)
  * em public/pecas/ e adicione uma linha aqui.
  */
@@ -45,7 +45,7 @@ export const shirts: {
     image: '/pecas/duo-01.webp',
     width: 908,
     height: 1000,
-    note: 'Café com recortes areia, vivo do pescoço até a manga e a estrela no peito.',
+    note: 'Logo DUO e estrela em areia no peito, sobre camiseta café com recortes areia.',
     colors: [
       { name: 'Café', hex: '#4a2c22' },
       { name: 'Areia', hex: '#d8ccbb' },
@@ -57,7 +57,7 @@ export const shirts: {
     image: '/pecas/duo-02.webp',
     width: 920,
     height: 1000,
-    note: 'O corpo em areia, mangas e laterais café, com a estrela e o logo em café.',
+    note: 'Estrela e logo DUO em café, sobre camiseta areia com mangas café.',
     colors: [
       { name: 'Areia', hex: '#d8ccbb' },
       { name: 'Café', hex: '#4a2c22' },
@@ -69,7 +69,7 @@ export const shirts: {
     image: '/pecas/duo-03.webp',
     width: 888,
     height: 1000,
-    note: 'Café com ombros e laterais em areia e o logo DUO no centro do peito.',
+    note: 'Logo DUO em areia no centro do peito, sobre camiseta café com ombros areia.',
     colors: [
       { name: 'Café', hex: '#4a2c22' },
       { name: 'Areia', hex: '#d8ccbb' },
@@ -81,7 +81,7 @@ export const shirts: {
     image: '/pecas/duo-04.webp',
     width: 958,
     height: 1000,
-    note: 'Modelagem ampla, vivo areia nos ombros e recortes curvos que descem pelas laterais.',
+    note: 'Logo DUO em areia no peito, sobre camiseta café com vivo e recortes curvos.',
     colors: [
       { name: 'Café', hex: '#4a2c22' },
       { name: 'Areia', hex: '#d8ccbb' },
@@ -93,7 +93,7 @@ export const shirts: {
     image: '/pecas/duo-05.webp',
     width: 891,
     height: 1000,
-    note: 'Café com faixas areia em onda, do ombro até a barra.',
+    note: 'Logo DUO em areia no peito, sobre camiseta café com faixas em onda.',
     colors: [
       { name: 'Café', hex: '#4a2c22' },
       { name: 'Areia', hex: '#d8ccbb' },

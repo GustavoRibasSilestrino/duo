@@ -10,7 +10,8 @@
   --vinho: #4e1230;
   --vinho-2: #6b1a42;
   --vinho-3: #852555;
-  --rosa: #c25a86; /* vinho legível sobre o preto (4,8:1) */
+  --roxo: #4a1a6b; /* roxo escuro: texto de destaque sobre fundo claro */
+  --lilas: #a673d6; /* roxo legível sobre o preto (5,7:1) */
   --cafe: #4a2c22;
   --areia: #d8ccbb;
 
@@ -64,7 +65,7 @@ body {
 }
 
 ::selection {
-  background: var(--rosa);
+  background: var(--lilas);
   color: var(--ink);
 }
 
@@ -96,13 +97,13 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--rosa);
+  outline: 2px solid var(--lilas);
   outline-offset: 3px;
   border-radius: 4px;
 }
 .on-light :focus-visible,
 .on-light:focus-visible {
-  outline-color: var(--vinho);
+  outline-color: var(--roxo);
 }
 
 .sr-only {
@@ -153,10 +154,10 @@ textarea {
   text-transform: none;
   letter-spacing: 0;
   line-height: 1;
-  color: var(--rosa);
+  color: var(--lilas);
 }
 .on-light .script {
-  color: var(--vinho);
+  color: var(--roxo);
 }
 
 /* legenda de canto, como nos pôsteres */
