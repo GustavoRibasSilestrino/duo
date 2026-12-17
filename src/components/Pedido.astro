@@ -86,8 +86,14 @@ import { products, site } from '../config/site';
 
         <div class="field field--qty">
           <label for="f-qtd"><span class="field__n">03</span>Quantidade</label>
-          <div class="qty">
+          <div class="qty" data-qty>
+            <button class="qty__btn" type="button" data-step="-1" aria-label="Diminuir quantidade">
+              <span aria-hidden="true">−</span>
+            </button>
             <input id="f-qtd" name="qtd" type="number" inputmode="numeric" min="1" max="9999" value="1" />
+            <button class="qty__btn" type="button" data-step="1" aria-label="Aumentar quantidade">
+              <span aria-hidden="true">+</span>
+            </button>
             <span class="qty__unit" aria-hidden="true">peças</span>
           </div>
         </div>
@@ -122,6 +128,25 @@ import { products, site } from '../config/site';
 </section>
 
 <script>
+  /* quantidade: botões − e + no lugar das setas do navegador */
+  const qty = document.querySelector<HTMLElement>('[data-qty]');
+  const qIn = qty?.querySelector<HTMLInputElement>('input');
+  if (qty && qIn) {
+    const sync = () => {
+      const v = parseInt(qIn.value, 10) || 1;
+      qty.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = v <= 1;
+    };
+    qty.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = (parseInt(qIn.value, 10) || 1) + Number(b.dataset.step);
+        qIn.value = String(Math.min(9999, Math.max(1, v)));
+        sync();
+      }),
+    );
+    qIn.addEventListener('input', sync);
+    sync();
+  }
+
   const t = document.querySelector<HTMLTimeElement>('[data-today]');
   if (t) {
     const d = new Date();
@@ -447,8 +472,61 @@ import { products, site } from '../config/site';
     align-items: baseline;
     gap: 0.6rem;
   }
+  .qty {
+    align-items: center;
+  }
   .qty input {
-    max-width: 7rem;
+    width: 4.5rem;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .qty input::-webkit-outer-spin-button,
+  .qty input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* quadradinhos de tinta, como os de marcar produto */
+  .qty__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1.5px solid var(--ink-p);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-p);
+    font: 400 1.5rem/1 var(--f-type);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink-p);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.12s var(--ease-out),
+      box-shadow 0.12s var(--ease-out);
+  }
+  .qty__btn:hover:not(:disabled) {
+    background: var(--vinho);
+    border-color: var(--vinho);
+    color: var(--paper);
+    box-shadow: 2px 2px 0 #2a0919;
+  }
+  .qty__btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 transparent;
+  }
+  .qty__btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .qty__btn:focus-visible {
+    outline: 2px solid var(--vinho);
+    outline-offset: 3px;
+  }
+  .qty__unit {
+    margin-left: 0.25rem;
   }
   .qty__unit {
     font: 400 1rem var(--f-type);
