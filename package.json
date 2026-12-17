@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
     "@fontsource/great-vibes": "^5.3.1",
     "@fontsource/hanken-grotesk": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",

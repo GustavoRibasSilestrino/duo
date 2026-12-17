@@ -25,6 +25,7 @@
   --f-script: 'Great Vibes', cursive;
   --f-serif: 'Instrument Serif', 'Times New Roman', serif;
   --f-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --f-type: 'Courier Prime', 'Courier New', monospace; /* máquina de escrever: ficha de pedido */
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
