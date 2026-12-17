@@ -1,68 +1,86 @@
 # Site da DUO Personalizados
 
-Site de uma página (Astro, saída estática) para a DUO Personalizados, de **Yasmin e Gabriel**. O visitante monta a peça com nome e número, vê na tela e manda o pedido de orçamento pelo WhatsApp.
+Site da DUO Personalizados, estamparia de **Yasmin e Gabriel**. Feito em [Astro](https://astro.build) (site estático) e publicado na Vercel.
+
+- Site no ar: https://duo-steel-sigma.vercel.app
+- Repositório: https://github.com/GustavoRibasSilestrino/duo
+
+## Como o site é publicado
+
+Todo push na branch `main` publica o site sozinho na Vercel, em 1 ou 2 minutos. Não existe outro passo de deploy.
+
+Por isso, **antes de dar push, rode `npm run build`** e confira que termina sem erro. Um build quebrado na `main` não derruba o site que já está no ar, mas a sua mudança não entra.
 
 ## Rodar no seu computador
 
+Precisa do **Node 22.23 ou mais novo** (com npm) e do Git.
+
 ```bash
+git clone https://github.com/GustavoRibasSilestrino/duo.git
+cd duo
 npm install
 npm run dev
 ```
 
-Abra `http://127.0.0.1:4321`. Para gerar o site final:
+Abra http://localhost:4321. A página atualiza sozinha a cada arquivo salvo.
+
+| Comando           | O que faz                                    |
+| ----------------- | -------------------------------------------- |
+| `npm run dev`     | Servidor local com recarga automática        |
+| `npm run build`   | Gera o site final em `dist/` (teste antes do push) |
+| `npm run preview` | Abre o site gerado em `dist/`                |
+
+## Fluxo para alterar
 
 ```bash
-npm run build
+git pull                 # pega o que o outro já mudou
+# ... edite, rode npm run dev e confira ...
+npm run build            # tem que terminar sem erro
+git add -A
+git commit -m "Descreve a mudança"
+git push                 # publica
 ```
 
-A pasta `dist/` é o site pronto: suba o conteúdo dela em qualquer hospedagem (Netlify, Vercel, GitHub Pages, Hostinger…). Comando de build: `npm run build`. Pasta publicada: `dist`.
+Dois mexendo ao mesmo tempo: sempre `git pull` antes de começar e antes do push. Se o Git avisar de conflito, resolva o arquivo indicado, rode `npm run build` de novo e faça o push.
 
-## O que você precisa preencher
+Para mudanças grandes, dá para trabalhar numa branch (`git switch -c minha-mudanca`) e abrir um pull request; a Vercel gera um link de prévia para a branch sem mexer no site oficial.
 
-1. **WhatsApp e Instagram**: `src/config/site.ts` (campos `whatsapp` e `instagram`). Enquanto o WhatsApp estiver vazio, os botões levam ao formulário e avisam que falta configurar, em vez de usar um número falso.
-2. **Endereço final do site**: campo `url` no mesmo arquivo. Usado no link canônico e na imagem de compartilhamento.
-3. **Fotos de Yasmin e Gabriel**: coloque `yasmin.jpg` e `gabriel.jpg` (ou `.png`/`.webp`) em `public/couple/`. Sem foto, as figurinhas usam a inicial.
+## Onde fica cada coisa
 
-## Textos para você conferir
+| Quero mudar…                               | Arquivo |
+| ------------------------------------------ | ------- |
+| WhatsApp, Instagram, endereço do site      | `src/config/site.ts` (campos `whatsapp`, `instagram`, `url`) |
+| Camisetas da arara (nome, cores, descrição) | `src/config/site.ts` (lista `shirts`) + fotos em `public/pecas/` |
+| Produtos do formulário (Camiseta, Ecobag…) e tamanhos | `src/config/site.ts` (`products`, `sizes`) |
+| Cores, fontes e espaçamentos do site todo  | `src/styles/global.css` (variáveis no começo) |
+| Menu de cima (vidro preto)                 | `src/components/Nav.astro` |
+| Primeira tela (Criação · Estamparia · Produção) | `src/components/Hero.astro` |
+| "Em detalhe" (estampas de perto)           | `src/components/Estampa.astro` |
+| Catálogo "Já estampadas" da home           | `src/components/AraraTeaser.astro` |
+| Yasmin & Gabriel                           | `src/components/Casal.astro` |
+| Ficha de pedido (formulário retrô)         | `src/components/Pedido.astro` |
+| Rodapé                                     | `src/components/Footer.astro` |
+| Página da arara 3D                         | `src/pages/arara.astro` + `src/scripts/arara.ts` |
+| Mensagens que vão para o WhatsApp          | `src/scripts/site.ts` (formulário) e `src/scripts/arara.ts` (arara) |
+| Página de erro 404                         | `src/pages/404.astro` |
 
-Escrevi estes textos sem saber os detalhes do negócio. Troque o que não for verdade:
+### Adicionar uma camiseta na arara
 
-- Os quatro passos de "Como funciona": a DUO responde com orçamento, ajusta a arte com o cliente e combina a entrega.
-- Os textos curtos das peças (camiseta, ecobag, bolsa, copo).
-- "Valores, prazos e formas de pagamento a gente combina no WhatsApp": nenhum preço, prazo ou técnica de estampa foi inventado.
+1. Salve a foto em `public/pecas/` como `.webp`, com **fundo transparente** e cortada rente à peça (as atuais têm 1000 px de altura).
+2. Acrescente um item na lista `shirts` de `src/config/site.ts`, copiando um existente: `id` (sem espaço nem acento), `name`, `note`, `colors`, `image`, `width` e `height` da foto.
+3. Ela aparece sozinha na arara e no catálogo da home.
 
-As cores da peça na prévia são ilustrativas (a página avisa isso). Os arquivos de texto ficam em `src/components/`.
+## Fontes e cores
 
-## Entrada animada
+- Títulos: **Instrument Serif** (maiúsculas, condensada). Toques em letra cursiva: **Great Vibes**. Texto: **Hanken Grotesk**. Ficha de pedido: **Courier Prime** (máquina de escrever). Todas vêm de `@fontsource` e são importadas em `src/layouts/Base.astro`.
+- Cores principais em `src/styles/global.css`: `--ink` (preto), `--bone` (creme), `--vinho`, `--roxo` (roxo escuro, sobre fundo claro) e `--lilas` (roxo claro, sobre fundo escuro).
 
-Tela roxa, o logo se monta (o **u** cai por último) e um círculo de tinta cresce do canto superior esquerdo revelando a página. Aparece **uma vez por sessão**, qualquer clique ou tecla pula, e não aparece para quem pediu "reduzir movimento" no sistema. Na barra de endereço:
+## Regras de conteúdo
 
-- `?nointro` pula a entrada;
-- `?review` mostra a página inteira, parada (útil para capturas de tela).
+- A DUO é uma **estamparia**: faz as estampas, não confecciona as peças. Não escrever "confecção", "costura" etc.
+- Não inventar preço, prazo, endereço, depoimento ou avaliação. Valores e prazos são combinados pelo WhatsApp.
+- Enquanto `whatsapp` estiver vazio em `src/config/site.ts`, os botões avisam que o número não foi configurado e copiam a mensagem.
 
-## Fonte
+## Dica para capturas de tela
 
-O site usa **Poppins** (pesos 400 a 800), escolhida por ser a mais parecida com a letra do logotipo do GastroMatch que você mandou. Se for outra, troque em dois lugares: os `import` de `@fontsource/...` em `src/layouts/Base.astro` e as variáveis `--f-display` e `--f-text` no começo de `src/styles/global.css`. A letra manuscrita (Mansalva) aparece só na assinatura "Feito pela Yasmin e pelo Gabriel" e no bilhete do casal.
-
-## Animações
-
-- **Primeira tela (limpa):** o slogan sobe linha a linha, os números sorteiam e pousam, e as quatro peças (camiseta, ecobag, bolsa e copo) flutuam sobre um disco roxo. Com mouse, as peças se movem em profundidades diferentes e a luz nos furinhos do fundo segue o cursor.
-- **Monte a sua:** mais abaixo, a peça ao vivo digita sozinha uma vez quando aparece; é onde se escreve nome e número e se escolhe peça e cor.
-- **Camisa que gira:** logo depois da primeira tela, a camiseta gira com a rolagem (peito com o logo, costas com nome e número) e troca de cor (preta, branca, roxa), enquanto ecobag, bolsa e copo flutuam em ritmos diferentes.
-- **Mouse:** cursor próprio (ponto e anel), botões que puxam o cursor, peças e figurinhas que inclinam. Só liga com mouse de verdade e sem "reduzir movimento".
-- **Celular e tela pequena:** os tamanhos acompanham a largura da tela (de 320 px a telas grandes), sem rolagem lateral. Quem desativa animações no sistema vê tudo parado e legível.
-
-## Onde mexer no visual
-
-- Cores, espaços, fontes e movimento: `src/styles/global.css` (variáveis no início).
-- Primeira tela: `src/components/Hero.astro`. Prévia e controles: `src/components/Studio.astro`. Camisa que gira: `src/components/ShirtTurn.astro`. Efeitos de mouse e de rolagem: `src/scripts/fx.ts`.
-- Letras de aplique (os números grandes): `src/components/Twill.astro`.
-- Peças (camiseta, ecobag, bolsa, copo): `src/components/Piece.astro`.
-- Comportamento (prévia, formulário, entrada, barra fixa do celular): `src/scripts/app.ts`.
-- Imagem de compartilhamento: `tools/og.html` → gera `public/og.png`.
-
-## Pendências suas
-
-- Prova física do roxo `#7A3CFF` antes de produzir em escala.
-- Busca de registro da marca no INPI.
-- Fotos e, se quiserem, depoimentos de clientes (só com autorização deles).
+Abrir qualquer página com `?review` no final (ex.: `http://localhost:4321/?review`) desliga as animações e mostra tudo parado.
