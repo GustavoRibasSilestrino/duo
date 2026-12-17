@@ -1,7 +1,7 @@
 ---
 /**
  * Prévia da arara na home, em formato de catálogo: título em script,
- * grade numerada das peças, lista de nomes e assinatura.
+ * grade numerada das peças e lista de nomes.
  */
 import { shirts, site } from '../config/site';
 
@@ -34,8 +34,6 @@ const pad = (i: number) => `${String(i + 1).padStart(2, '0')}.`;
     </p>
 
     <a class="cat__more" href="/arara">Ver todas na arara</a>
-
-    <p class="cat__sign" aria-hidden="true">DUO Personalizados</p>
   </div>
 </section>
 
@@ -141,11 +139,6 @@ const pad = (i: number) => `${String(i + 1).padStart(2, '0')}.`;
   }
   .cat__more:hover {
     text-decoration-thickness: 2px;
-  }
-  .cat__sign {
-    margin: clamp(3rem, 6vw, 5rem) 0 0;
-    font: 400 clamp(2rem, 3.4vw, 2.75rem) / 1 var(--f-script);
-    color: var(--on-light);
   }
 
   @media (max-width: 40rem) {

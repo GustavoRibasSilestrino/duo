@@ -36,8 +36,13 @@ import { site } from '../config/site';
     background:
       radial-gradient(80% 70% at 50% 40%, var(--vinho-2) 0%, var(--vinho) 55%, #330a1f 100%);
     color: var(--bone);
-    padding-block: clamp(7rem, 13vw, 11rem);
+    padding-block: clamp(7rem, 9vw, 9rem);
     overflow: hidden;
+    /* pelo menu, a seção ocupa a tela inteira: a navbar flutua sobre o vinho */
+    scroll-margin-top: calc(-1 * (var(--nav-h) + var(--nav-top) + 1rem));
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
     isolation: isolate;
   }
   .casal .script {
@@ -48,11 +53,11 @@ import { site } from '../config/site';
     color: rgb(236 231 225 / 0.78);
   }
   .casal__corner--tl {
-    top: 2rem;
+    top: calc(var(--nav-h) + var(--nav-top) + 1.25rem);
     left: var(--gutter);
   }
   .casal__corner--tr {
-    top: 2rem;
+    top: calc(var(--nav-h) + var(--nav-top) + 1.25rem);
     right: var(--gutter);
     text-align: right;
   }
