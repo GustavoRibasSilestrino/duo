@@ -1,0 +1,258 @@
+---
+const details = [
+  {
+    img: '/pecas/duo-01.webp',
+    w: 908,
+    h: 1000,
+    cx: 50,
+    cy: 9,
+    zoom: 300,
+    title: 'Gola canelada',
+    text: 'Com a etiqueta DUO costurada por dentro.',
+  },
+  {
+    img: '/pecas/duo-04.webp',
+    w: 958,
+    h: 1000,
+    cx: 22,
+    cy: 20,
+    zoom: 260,
+    title: 'Vivo contrastante',
+    text: 'Uma linha areia que corre do pescoço até a manga.',
+  },
+  {
+    img: '/pecas/duo-05.webp',
+    w: 891,
+    h: 1000,
+    cx: 74,
+    cy: 62,
+    zoom: 240,
+    title: 'Recortes em duas cores',
+    text: 'Painéis laterais em onda, do ombro até a barra.',
+  },
+];
+
+const steps = [
+  { n: 'I', title: 'Você conta a ideia', text: 'Pelo WhatsApp: o que quer, para quem e quantas peças.' },
+  { n: 'II', title: 'A gente desenha', text: 'A arte e as cores chegam para você aprovar antes de tudo.' },
+  { n: 'III', title: 'Mão na massa', text: 'A confecção começa só depois do seu ok.' },
+  { n: 'IV', title: 'Pronta para vestir', text: 'A entrega a gente combina direto com você.' },
+];
+---
+
+<section class="conf" id="confeccao" aria-labelledby="conf-title">
+  <div class="wrap">
+    <header class="conf__head">
+      <h2 class="conf__title" id="conf-title" data-reveal>
+        <span class="serif conf__word">Peça por peça</span>
+        <span class="script conf__script">a gente faz</span>
+      </h2>
+      <p class="lede" data-reveal style="--d:1">
+        Cada camiseta da DUO é pensada para quem vai vestir: o corte, os recortes, as cores e o acabamento. Chegue
+        perto.
+      </p>
+    </header>
+
+    <ul class="conf__details" role="list">
+      {
+        details.map((d, i) => (
+          <li class="detail" data-reveal style={`--d:${i}`}>
+            <div class="detail__frame">
+              <img
+                src={d.img}
+                width={d.w}
+                height={d.h}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style={`width:${d.zoom}%; transform: translate(-${d.cx}%, -${d.cy}%)`}
+              />
+              <span class="legend detail__tick">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="detail__title">{d.title}</h3>
+            <p class="detail__text">{d.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ol class="conf__steps" role="list" aria-label="Como funciona">
+      {
+        steps.map((s, i) => (
+          <li class="step" data-reveal style={`--d:${i}`}>
+            <span class="serif step__n" aria-hidden="true">
+              {s.n}
+            </span>
+            <h3 class="serif step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .conf {
+    padding-block: clamp(6rem, 12vw, 11rem) clamp(5rem, 9vw, 8rem);
+    background: var(--ink);
+  }
+
+  .conf__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 2rem 4rem;
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .conf__title {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    font-size: inherit;
+  }
+  .conf__word {
+    font-size: clamp(3.4rem, 8.4vw, 8.5rem);
+    color: var(--bone);
+  }
+  .conf__script {
+    font-size: clamp(2.4rem, 4.6vw, 4.75rem);
+    margin: 0 0 -0.4em 0.2em;
+    transform: rotate(-4deg);
+    position: relative;
+    z-index: 1;
+  }
+  .conf__head .lede {
+    padding-bottom: 0.5rem;
+  }
+
+  /* detalhes ampliados das peças reais */
+  .conf__details {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    align-items: start;
+  }
+  .detail:nth-child(2) {
+    margin-top: clamp(3rem, 8vw, 7rem);
+  }
+  .detail:nth-child(3) {
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .detail__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+    background: radial-gradient(120% 90% at 50% 20%, #2a2023 0%, var(--ink-2) 70%);
+  }
+  .detail__frame img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: none;
+    height: auto;
+  }
+  .detail__tick {
+    position: absolute;
+    top: 0.9rem;
+    left: 1rem;
+    color: var(--on-dark-2);
+  }
+  .detail__title {
+    margin-top: 1.1rem;
+    font: 400 1.65rem/1 var(--f-serif);
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+  .detail__text {
+    margin-top: 0.5rem;
+    color: var(--on-dark-2);
+    max-width: 30ch;
+  }
+
+  /* como funciona */
+  .conf__steps {
+    list-style: none;
+    margin: clamp(5rem, 10vw, 9rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-dark);
+  }
+  .step {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding: 1.75rem 1.5rem 0 0;
+  }
+  .step + .step {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line-dark);
+  }
+  .step__n {
+    font-size: 3.2rem;
+    color: var(--rosa);
+    line-height: 1;
+  }
+  .step__title {
+    font-size: 1.75rem;
+    line-height: 0.95;
+    color: var(--bone);
+  }
+  .step__text {
+    color: var(--on-dark-2);
+    max-width: 26ch;
+  }
+
+  @media (max-width: 62rem) {
+    .conf__head {
+      grid-template-columns: 1fr;
+    }
+    .conf__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2.5rem;
+    }
+    .step:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 40rem) {
+    .conf__details {
+      grid-template-columns: 1fr 1fr;
+    }
+    .detail:nth-child(2) {
+      margin-top: 3rem;
+    }
+    .detail:nth-child(3) {
+      margin-top: 0;
+      grid-column: 1 / -1;
+    }
+    .detail:nth-child(3) .detail__frame {
+      aspect-ratio: 16 / 10;
+    }
+    .detail__title {
+      font-size: 1.35rem;
+    }
+    .conf__steps {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    .step,
+    .step + .step {
+      grid-template-columns: 3.5rem 1fr;
+      column-gap: 0.75rem;
+      padding: 1.25rem 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .step__n {
+      grid-row: span 2;
+      font-size: 2.4rem;
+    }
+  }
+</style>

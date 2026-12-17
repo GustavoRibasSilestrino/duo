@@ -2,28 +2,28 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: []
+related_targets: ["src/pages/arara.astro"]
 ---
 
 ## Scope and visitor mode
-Home única da DUO Personalizados. Modo Persuade: o visitante decide e age (pedir orçamento pelo WhatsApp).
+Site da DUO Personalizados em duas páginas: Início (`src/pages/index.astro`) e Arara (`src/pages/arara.astro`, camisetas já feitas). Modo Persuade: o visitante decide e pede pelo WhatsApp.
 
 ## Audience, job, action, proof, constraints
-Quem chega pelo Instagram ou por indicação, no celular, quer uma peça personalizada (camiseta, ecobag, bolsa ou copo). Ação: montar o pedido e abrir o WhatsApp com a mensagem pronta. Prova: o próprio nome do visitante aparecendo na peça. Restrições: sem preço, prazo, técnica, endereço, foto ou depoimento inventados; WhatsApp e Instagram vêm de `src/config/site.ts` e começam vazios; o lado pessoal do casal não pode se perder e o tom não pode ser sério demais.
+Quem chega pelo Instagram ou indicação, quase sempre no celular, quer uma camiseta personalizada. Prova: as cinco camisetas reais que a DUO já fez (fotos em `public/pecas/`) e a foto do ateliê. Ação: pedir orçamento ou pedir uma peça da arara pelo WhatsApp. Sem preço, prazo, técnica ou endereço inventados. O casal (Yasmin e Gabriel) continua com seção própria.
 
 ## Direction contract
 
-THESIS: o site é o verso de uma camisa preta de turma: o slogan vira número de uniforme (2, 2, 1) e o visitante personaliza uma peça ao vivo, com nome e número, antes de pedir. Recusa a abertura padrão da categoria: mockup de camiseta ao lado de um título, seguido de uma fileira de cartões iguais.
+THESIS: a DUO como ateliê de confecção em pôster editorial: título em script vinho sobre serifa condensada enorme, cantos com legendas, e a peça real no centro. Recusa o mockup de camiseta ao lado de um título e a fileira de cartões iguais.
 
-OWN-WORLD: chão de jersey preto `#0B0B0F`; duas tintas, roxo `#7A3CFF` e branco, mais o preto. Lettering de aplique em duas camadas (roxo por baixo, branco ou preto por cima) com pesponto tracejado na borda. Big Shoulders Display para números e títulos, Figtree para texto, Mansalva só para os bilhetes do casal. Cantos de registro enquadram a área de estampa; etiquetas costuradas como detalhe. O chão percorre preto, roxo e branco ao longo da rolagem. Reconhecível sem conteúdo.
+OWN-WORLD: preto quente `#0B0809` no Início, parede cinza-osso na Arara; vinho `#4E1230` como cor da marca e `#C25A86` para texto vinho sobre escuro. Great Vibes (script) cruzando Instrument Serif em caixa alta condensada; Hanken Grotesk no texto. Legendas de canto em serifa pequena, filete fino, navbar flutuante de vidro preto fosco. Reconhecível sem conteúdo pelo par script-sobre-serifa e pelos cantos de pôster.
 
-STORY: o visitante entende que a DUO estampa camisetas, ecobags, bolsas e copos e que há duas pessoas por trás; acredita ao ver o próprio nome na peça; envia o pedido pelo WhatsApp.
+STORY: o visitante vê o ateliê e entende que a DUO confecciona camisetas sob medida; acredita ao passar pelas peças reais na arara; pede pelo WhatsApp.
 
-FIRST VIEWPORT: desktop 1440 x 900. À esquerda (5 colunas), o slogan como h1 em três linhas de aplique, com os numerais 2, 2 e 1 grandes, uma frase e o botão principal "Pedir no WhatsApp". À direita (7 colunas), o verso de uma camisa em ~70% da altura, com cantos de registro, e logo abaixo nome, número e abas de peça (camiseta, ecobag, bolsa, copo). Interação-assinatura "Aplique": ao digitar, as letras entram como aplique, a camada roxa pousa primeiro e a de cima assenta depois, e o pesponto se desenha. No celular, a camisa vem primeiro e os controles logo abaixo; o botão do WhatsApp fica fixo no rodapé da tela.
+FIRST VIEWPORT: desktop 1440 x 900. Foto do ateliê em tela cheia, a camiseta iluminada no centro. Legendas nos quatro cantos. Embaixo à esquerda, "do seu jeito" em script vinho sobre "CONFECÇÃO" em serifa condensada que ocupa ~60% da largura; ao lado, uma frase e os botões "Ver a arara" e "Pedir orçamento". Navbar de vidro flutuando no topo. Interação-assinatura "Arara": na página Arara, as camisetas ficam penduradas de lado num cano em perspectiva; ao passar o mouse ou o dedo, a peça sob ele gira de frente e cresce, e o painel ao lado mostra o nome e o botão de pedido.
 
-FORM: Camisa de turma, posição 3 da minha lista; seed: seed:674e258c5b77946e.
+FORM: pôster editorial de moda, direção fixada pelo usuário com cinco referências; seed: none (unavailable)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## Unresolved decisions
-Domínio final, número do WhatsApp, @ do Instagram, fotos do casal e das peças, técnicas de estampa, preços, prazos, região de atendimento.
+Número do WhatsApp, @ do Instagram, fotos do casal, preços, prazos, tamanhos disponíveis de cada peça.

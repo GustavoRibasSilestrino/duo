@@ -1,0 +1,248 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  current?: 'inicio' | 'arara' | '';
+}
+const { current = '' } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Início', key: 'inicio' },
+  { href: '/arara', label: 'Arara', key: 'arara' },
+  { href: '/#confeccao', label: 'Confecção', key: '' },
+  { href: '/#quem-faz', label: 'Quem faz', key: '' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="nav__glass">
+    <a class="nav__brand" href="/" aria-label="DUO Personalizados, início">
+      <Wordmark variant="reversed" drop />
+    </a>
+
+    <nav class="nav__menu" id="menu" aria-label="Principal" data-menu>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn nav__cta" href="/#pedido">
+        <span>Pedir orçamento</span>
+        <Icon name="arrow-up-right" />
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="sr-only">Abrir menu</span>
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: var(--nav-top) 0 auto 0;
+    z-index: 60;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+    transition: transform 0.55s var(--ease-out);
+  }
+  .nav.is-hidden {
+    transform: translateY(calc(-100% - var(--nav-top) - 8px));
+  }
+
+  /* vidro preto fosco: muito blur, pouca transparência, brilho fino na borda de cima */
+  .nav__glass {
+    pointer-events: auto;
+    position: relative;
+    width: min(100%, var(--maxw));
+    min-height: var(--nav-h);
+    margin-inline: auto;
+    padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 55%),
+      rgb(12 9 10 / 0.74);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 10px 30px -12px rgb(0 0 0 / 0.55);
+    -webkit-backdrop-filter: blur(24px) saturate(130%) brightness(0.55);
+    backdrop-filter: blur(24px) saturate(130%) brightness(0.55);
+    color: var(--on-dark);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav__glass {
+      background: rgb(14 10 12 / 0.94);
+    }
+  }
+
+  .nav__brand {
+    display: inline-flex;
+    padding: 0.35rem 0.25rem;
+    margin-left: -0.25rem;
+    border-radius: 8px;
+  }
+  .nav__brand :global(.wordmark) {
+    height: 2rem;
+  }
+
+  .nav__menu {
+    margin-inline: auto;
+  }
+  .nav__menu ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav__menu a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font: 500 0.95rem/1 var(--f-sans);
+    color: var(--on-dark-2);
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background-color 0.25s var(--ease-out);
+  }
+  .nav__menu a:hover {
+    color: var(--on-dark);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .nav__menu a[aria-current='page'] {
+    color: var(--on-dark);
+  }
+  .nav__menu a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.45rem;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--rosa);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nav__cta {
+    min-height: 2.9rem;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .nav__toggle {
+    display: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .nav__toggle :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .nav__toggle :global(.i-close),
+  .nav__toggle[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+  .nav__toggle[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+
+  @media (max-width: 56rem) {
+    .nav__glass {
+      flex-wrap: wrap;
+      gap: 0 0.5rem;
+      padding-left: 1rem;
+    }
+    .nav__toggle {
+      display: inline-flex;
+    }
+    .nav__actions {
+      margin-left: auto;
+    }
+    .nav__menu {
+      order: 3;
+      width: 100%;
+      margin: 0;
+    }
+    :global(.js) .nav__menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-out);
+    }
+    :global(.js) .nav__menu > ul {
+      overflow: hidden;
+    }
+    :global(.js) .nav__menu.is-open {
+      grid-template-rows: 1fr;
+    }
+    .nav__menu ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav__menu li:first-child {
+      margin-top: 0.5rem;
+    }
+    .nav__menu li:last-child {
+      margin-bottom: 0.5rem;
+    }
+    .nav__menu a {
+      width: 100%;
+      min-height: 3.25rem;
+      padding: 0 0.5rem;
+      border-radius: 10px;
+      font: 400 1.6rem/1 var(--f-serif);
+      text-transform: uppercase;
+      color: var(--on-dark);
+      border-top: 1px solid rgb(255 255 255 / 0.07);
+    }
+    .nav__menu a[aria-current='page']::after {
+      left: auto;
+      right: 0.75rem;
+      bottom: 50%;
+      margin: 0 0 -2px;
+    }
+  }
+  @media (max-width: 26rem) {
+    .nav__cta span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+    .nav__cta {
+      width: 2.9rem;
+      padding: 0;
+    }
+  }
+</style>

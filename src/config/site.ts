@@ -8,7 +8,7 @@ export const site = {
   short: 'DUO',
   slogan: '2 corações, 2 objetivos, 1 propósito',
   description:
-    'Camisetas, ecobags, bolsas e copos personalizados do seu jeito. Escreva o nome e o número, veja na peça e peça o orçamento pelo WhatsApp. DUO Personalizados, de Yasmin e Gabriel.',
+    'Confecção de camisetas personalizadas, do seu jeito. Veja as peças que a DUO já fez e peça a sua pelo WhatsApp. DUO Personalizados, de Yasmin e Gabriel.',
   year: 2026,
 
   /** PREENCHA: WhatsApp com DDD. Pode ter máscara. Exemplo: '11 91234-5678'. */
@@ -21,20 +21,84 @@ export const site = {
   url: '',
 };
 
-export type ProductKey = 'camiseta' | 'ecobag' | 'bolsa' | 'copo';
+export const products = ['Camiseta', 'Ecobag', 'Bolsa', 'Copo'] as const;
 
-export const products: {
-  key: ProductKey;
-  label: string;
-  plural: string;
-  number: string;
-  line: string;
-  pick: string;
+export const sizes = ['P', 'M', 'G', 'GG', 'XG'] as const;
+
+/**
+ * Camisetas que a DUO já fez, na ordem em que aparecem na arara.
+ * Para trocar ou acrescentar: coloque a foto (fundo transparente, .webp ou .png)
+ * em public/pecas/ e adicione uma linha aqui.
+ */
+export const shirts: {
+  id: string;
+  name: string;
+  image: string;
+  width: number;
+  height: number;
+  note: string;
+  colors: { name: string; hex: string }[];
 }[] = [
-  { key: 'camiseta', label: 'Camiseta', plural: 'Camisetas', number: '10', line: 'Nome nas costas, número de craque.', pick: 'Montar camiseta' },
-  { key: 'ecobag', label: 'Ecobag', plural: 'Ecobags', number: '7', line: 'Cabe a feira, o mercado e o seu nome.', pick: 'Montar ecobag' },
-  { key: 'bolsa', label: 'Bolsa', plural: 'Bolsas', number: '9', line: 'A bolsa que você reconhece de longe.', pick: 'Montar bolsa' },
-  { key: 'copo', label: 'Copo', plural: 'Copos', number: '5', line: 'O copo que ninguém pega por engano.', pick: 'Montar copo' },
+  {
+    id: 'raglan-estrela',
+    name: 'Raglan Estrela',
+    image: '/pecas/duo-01.webp',
+    width: 908,
+    height: 1000,
+    note: 'Café com recortes areia, vivo do pescoço até a manga e a estrela no peito.',
+    colors: [
+      { name: 'Café', hex: '#4a2c22' },
+      { name: 'Areia', hex: '#d8ccbb' },
+    ],
+  },
+  {
+    id: 'areia-invertida',
+    name: 'Areia Invertida',
+    image: '/pecas/duo-02.webp',
+    width: 920,
+    height: 1000,
+    note: 'O corpo em areia, mangas e laterais café, com a estrela e o logo em café.',
+    colors: [
+      { name: 'Areia', hex: '#d8ccbb' },
+      { name: 'Café', hex: '#4a2c22' },
+    ],
+  },
+  {
+    id: 'ombro-areia',
+    name: 'Ombro Areia',
+    image: '/pecas/duo-03.webp',
+    width: 888,
+    height: 1000,
+    note: 'Café com ombros e laterais em areia e o logo DUO no centro do peito.',
+    colors: [
+      { name: 'Café', hex: '#4a2c22' },
+      { name: 'Areia', hex: '#d8ccbb' },
+    ],
+  },
+  {
+    id: 'vivo-duplo',
+    name: 'Vivo Duplo',
+    image: '/pecas/duo-04.webp',
+    width: 958,
+    height: 1000,
+    note: 'Modelagem ampla, vivo areia nos ombros e recortes curvos que descem pelas laterais.',
+    colors: [
+      { name: 'Café', hex: '#4a2c22' },
+      { name: 'Areia', hex: '#d8ccbb' },
+    ],
+  },
+  {
+    id: 'onda-lateral',
+    name: 'Onda Lateral',
+    image: '/pecas/duo-05.webp',
+    width: 891,
+    height: 1000,
+    note: 'Café com faixas areia em onda, do ombro até a barra.',
+    colors: [
+      { name: 'Café', hex: '#4a2c22' },
+      { name: 'Areia', hex: '#d8ccbb' },
+    ],
+  },
 ];
 
 /** Só dígitos, com 55 na frente. Vazio se não configurado. */

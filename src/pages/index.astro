@@ -1,32 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import ShirtTurn from '../components/ShirtTurn.astro';
-import Vestiario from '../components/Vestiario.astro';
-import Studio from '../components/Studio.astro';
-import Process from '../components/Process.astro';
-import Couple from '../components/Couple.astro';
-import Order from '../components/Order.astro';
-import Footer from '../components/Footer.astro';
-import StickyCta from '../components/StickyCta.astro';
+import Confeccao from '../components/Confeccao.astro';
+import AraraTeaser from '../components/AraraTeaser.astro';
+import Casal from '../components/Casal.astro';
+import Pedido from '../components/Pedido.astro';
 ---
 
-<Base>
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-  <Header />
+<Base current="inicio">
+  <link slot="head" rel="preload" as="image" href="/img/atelie.webp" type="image/webp" media="(min-width: 40.01rem)" />
   <main id="conteudo">
     <Hero />
-    <ShirtTurn />
-    <Vestiario />
-    <Studio />
-    <Process />
-    <Couple />
-    <Order />
+    <Confeccao />
+    <AraraTeaser />
+    <Casal />
+    <Pedido />
   </main>
-  <Footer />
-  <StickyCta />
-  <script>
-    import '../scripts/app.ts';
-  </script>
 </Base>

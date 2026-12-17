@@ -1,0 +1,123 @@
+---
+import { site } from '../config/site';
+---
+
+<section class="casal" id="quem-faz" aria-labelledby="casal-title">
+  <p class="legend casal__corner casal__corner--tl">Quem faz<br />a sua peça</p>
+  <p class="legend casal__corner casal__corner--tr">Um casal,<br />uma confecção</p>
+
+  <div class="wrap casal__in">
+    <h2 class="casal__names" id="casal-title" data-reveal>
+      <span class="script casal__name">Yasmin</span>
+      <span class="serif casal__amp" aria-hidden="true">&amp;</span>
+      <span class="sr-only">e</span>
+      <span class="script casal__name casal__name--b">Gabriel</span>
+    </h2>
+
+    <p class="serif casal__slogan" data-reveal style="--d:1">
+      <span>2 corações,</span>
+      <span>2 objetivos,</span>
+      <span>1 propósito</span>
+    </p>
+
+    <p class="casal__text" data-reveal style="--d:2">
+      A DUO é tocada por um casal. Quando você pede, fala direto com quem faz a sua camiseta, do primeiro desenho até
+      a peça pronta. Sem atendente no meio, sem pedido perdido na fila.
+    </p>
+  </div>
+
+  <p class="legend casal__corner casal__corner--bl">{site.name}</p>
+  <p class="legend casal__corner casal__corner--br">Pedidos pelo<br />WhatsApp</p>
+</section>
+
+<style>
+  .casal {
+    position: relative;
+    background:
+      radial-gradient(80% 70% at 50% 40%, var(--vinho-2) 0%, var(--vinho) 55%, #330a1f 100%);
+    color: var(--bone);
+    padding-block: clamp(7rem, 13vw, 11rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .casal .script {
+    color: var(--bone);
+  }
+  .casal__corner {
+    position: absolute;
+    color: rgb(236 231 225 / 0.78);
+  }
+  .casal__corner--tl {
+    top: 2rem;
+    left: var(--gutter);
+  }
+  .casal__corner--tr {
+    top: 2rem;
+    right: var(--gutter);
+    text-align: right;
+  }
+  .casal__corner--bl {
+    bottom: 2rem;
+    left: var(--gutter);
+  }
+  .casal__corner--br {
+    bottom: 2rem;
+    right: var(--gutter);
+    text-align: right;
+  }
+
+  .casal__in {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .casal__names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.5rem, 2vw, 2rem);
+    font-size: inherit;
+  }
+  .casal__name {
+    font-size: clamp(4rem, 11vw, 10.5rem);
+    line-height: 1.1;
+    transform: rotate(-4deg);
+  }
+  .casal__name--b {
+    transform: rotate(-4deg) translateY(0.18em);
+  }
+  .casal__amp {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    color: var(--rosa);
+    text-transform: none;
+  }
+
+  .casal__slogan {
+    display: grid;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+    line-height: 0.9;
+  }
+  .casal__slogan span:nth-child(2) {
+    color: rgb(236 231 225 / 0.72);
+  }
+
+  .casal__text {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 46ch;
+    font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+    color: rgb(236 231 225 / 0.86);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 40rem) {
+    .casal {
+      padding-block: 6.5rem;
+    }
+    .casal__corner--bl,
+    .casal__corner--br {
+      bottom: 1.5rem;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 {
   "name": "DUO Personalizados",
   "short_name": "DUO",
-  "description": "2 corações, 2 objetivos, 1 propósito. Camisetas, ecobags, bolsas e copos personalizados.",
+  "description": "Confecção de camisetas personalizadas, do seu jeito. Yasmin e Gabriel.",
   "lang": "pt-BR",
   "start_url": "/",
   "icons": [
@@ -9,7 +9,7 @@
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "theme_color": "#0B0B0F",
-  "background_color": "#0B0B0F",
+  "theme_color": "#0B0809",
+  "background_color": "#0B0809",
   "display": "browser"
 }

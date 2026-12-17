@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro';
+import Hanger from './Hanger.astro';
+import { shirts } from '../config/site';
+---
+
+<section class="teaser on-light" aria-labelledby="teaser-title">
+  <div class="wrap teaser__head">
+    <h2 class="teaser__title" id="teaser-title" data-reveal>
+      <span class="serif teaser__word">A arara</span>
+      <span class="script teaser__script">já feitas</span>
+    </h2>
+    <div class="teaser__side" data-reveal style="--d:1">
+      <p class="lede">
+        Peças reais que a DUO já confeccionou. Gostou de uma? Dá para pedir igual ou com a sua cara.
+      </p>
+      <a class="btn" href="/arara">
+        <span>Abrir a arara</span>
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+
+  <a class="rail" href="/arara" aria-label="Abrir a arara com as camisetas já feitas">
+    <span class="rail__bar" aria-hidden="true"></span>
+    <ul class="rail__row" role="list">
+      {
+        shirts.map((s, i) => (
+          <li class="rail__item" style={`--i:${i}`}>
+            <Hanger class="rail__hanger" />
+            <img src={s.image} width={s.width} height={s.height} alt={s.name} loading="lazy" decoding="async" />
+          </li>
+        ))
+      }
+    </ul>
+  </a>
+</section>
+
+<style>
+  .teaser {
+    position: relative;
+    background:
+      radial-gradient(90% 70% at 50% 35%, #e6e1da 0%, var(--wall) 55%, var(--wall-2) 100%);
+    color: var(--on-light);
+    padding-block: clamp(5rem, 9vw, 8rem) 0;
+    overflow: hidden;
+  }
+  .teaser__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem 4rem;
+  }
+  .teaser__title {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    font-size: inherit;
+  }
+  .teaser__word {
+    font-size: clamp(3.4rem, 8.4vw, 8.5rem);
+    color: var(--on-light);
+  }
+  .teaser__script {
+    font-size: clamp(2.4rem, 4.6vw, 4.75rem);
+    margin: 0 0 -0.4em 0.2em;
+    transform: rotate(-4deg);
+    position: relative;
+    z-index: 1;
+  }
+  .teaser__side {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* a arara em vista frontal: cano, cabides e as camisetas */
+  .rail {
+    position: relative;
+    display: block;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-inline: var(--gutter);
+    text-decoration: none;
+    border-radius: 0;
+  }
+  .rail__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.55rem;
+    height: 10px;
+    background: linear-gradient(180deg, #f4f2ef 0%, #a8a39d 45%, #6f6a65 100%);
+    box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.35);
+  }
+  .rail__row {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: min(100%, 76rem);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.25rem, 1.5vw, 1.5rem);
+  }
+  .rail__item {
+    display: grid;
+    justify-items: center;
+    transform-origin: 50% 0.6rem;
+    transition: transform 0.8s var(--ease-out);
+  }
+  /* o cabide fica por dentro da camiseta: só o gancho aparece acima da gola */
+  .rail__item :global(.rail__hanger) {
+    position: relative;
+    z-index: 0;
+    width: 66%;
+    margin-bottom: -19%;
+  }
+  .rail__item img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 26px 22px rgb(40 24 20 / 0.32));
+    transition: transform 0.8s var(--ease-out);
+  }
+  .rail:hover .rail__item {
+    transform: rotate(calc((var(--i) - 2) * 1.2deg));
+  }
+  .rail__item:hover img {
+    transform: translateY(-4px) scale(1.03);
+  }
+  .rail:focus-visible {
+    outline-offset: -6px;
+  }
+
+  /* chão */
+  .teaser::after {
+    content: '';
+    display: block;
+    height: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 62rem) {
+    .teaser__head {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 40rem) {
+    .rail__row {
+      width: 160%;
+      margin-left: -10%;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

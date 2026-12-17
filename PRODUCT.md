@@ -29,14 +29,16 @@ O fluxo real é: o cliente conta a ideia, a DUO responde por WhatsApp com orçam
 - Idioma: português do Brasil.
 
 ## Brand Commitments
-- Logo escolhido: "duo" em minúsculas, d e o pretos, u roxo caindo entre eles. Arquivos em `F:\Users\Gustavo\DUO\logo\kit\` (svg, png, pdf, web) e guia em `kit\guia-de-uso.md`.
-- Cores: preto rico `#0B0B0F`, roxo elétrico `#7A3CFF`, roxo sobre escuro `#8F5CFF` (o roxo base só dá 3,7:1 sobre preto).
+- Logo: "duo" em minúsculas, d e o claros (ou pretos), u em vinho. Arquivos originais em `F:\Users\Gustavo\DUO\logo\kit\` (ainda no roxo antigo).
+- Cor da marca (decisão do usuário em 2026-12-17): roxo escuro/vinho. Vinho `#4E1230`, vinho de botão `#6B1A42`, e `#C25A86` para texto vinho sobre fundo escuro. O roxo elétrico antigo `#7A3CFF` foi abandonado.
+- Títulos com as fontes do pôster "Stuck in the void": script (Great Vibes) cruzando serifa condensada em caixa alta (Instrument Serif). Texto em Hanken Grotesk.
+- Navbar flutuante de vidro preto fosco, inspirada na de userondo.com.br.
 - Slogan, exatamente: "2 corações, 2 objetivos, 1 propósito".
-- Tom: pessoal e caloroso, moderno. O usuário disse que o que deixaria o site errado é perder o lado pessoal do casal e parecer sério demais.
+- Tom: profissional, com destaque na confecção, sem perder o lado pessoal do casal.
 - Quer animações, mas sem atrapalhar a leitura no celular.
 
 ## Evidence on Hand
-Só o kit do logo. Não há fotos de peças, fotos do casal, depoimentos, preços nem portfólio. Qualquer área desses tipos deve ser ilustração própria rotulada como exemplo, ou espaço reservado claro para o usuário preencher.
+Kit do logo; cinco fotos reais de camisetas que a DUO já fez (fundo transparente, `public/pecas/duo-01..05.webp`); uma foto de ateliê para a primeira tela (`public/img/atelie.webp`). Não há fotos do casal, depoimentos, preços nem prazos.
 
 ## Product Principles
 1. O casal é o diferencial: a página deve sempre mostrar que há duas pessoas por trás.

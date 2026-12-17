@@ -1,0 +1,250 @@
+---
+import Icon from './Icon.astro';
+import { products } from '../config/site';
+---
+
+<section class="pedido" id="pedido" aria-labelledby="pedido-title">
+  <div class="wrap pedido__in">
+    <div class="pedido__head">
+      <h2 class="pedido__title" id="pedido-title" data-reveal>
+        <span class="serif pedido__word">Peça a sua</span>
+        <span class="script pedido__script">vamos criar</span>
+      </h2>
+      <p class="lede" data-reveal style="--d:1">
+        Conte o que você imagina. A mensagem já sai pronta no WhatsApp da DUO, e a gente responde com a arte e o
+        orçamento.
+      </p>
+    </div>
+
+    <form class="form" data-order novalidate>
+      <div class="field">
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required />
+        <p class="field__err" id="f-nome-err" hidden>Escreva seu nome para a gente saber com quem fala.</p>
+      </div>
+
+      <fieldset class="field">
+        <legend>O que você quer</legend>
+        <div class="chips">
+          {
+            products.map((p, i) => (
+              <label class="chip">
+                <input type="radio" name="peca" value={p} checked={i === 0} />
+                <span>{p}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="field field--qty">
+        <label for="f-qtd">Quantas peças</label>
+        <input id="f-qtd" name="qtd" type="number" inputmode="numeric" min="1" max="9999" value="1" />
+      </div>
+
+      <div class="field field--wide">
+        <label for="f-ideia">Conta a ideia <span class="opt">(opcional)</span></label>
+        <textarea
+          id="f-ideia"
+          name="ideia"
+          rows="4"
+          maxlength="600"
+          placeholder="Ex.: camisetas para a turma do 3º ano, com nome e número nas costas"></textarea>
+      </div>
+
+      <div class="form__foot field--wide">
+        <button class="btn form__send" type="submit">
+          <Icon name="chat" />
+          <span>Enviar pelo WhatsApp</span>
+        </button>
+        <p class="form__note" data-order-note role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .pedido {
+    padding-block: clamp(6rem, 11vw, 10rem);
+    background: var(--ink);
+  }
+  .pedido__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .pedido__head {
+    display: grid;
+    gap: 1.75rem;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--nav-top) + 2rem);
+  }
+  .pedido__title {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    font-size: inherit;
+  }
+  .pedido__word {
+    font-size: clamp(3.4rem, 7.6vw, 7.5rem);
+    color: var(--bone);
+  }
+  .pedido__script {
+    font-size: clamp(2.4rem, 4.4vw, 4.4rem);
+    margin: 0 0 -0.4em 0.2em;
+    transform: rotate(-4deg);
+    position: relative;
+    z-index: 1;
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 1.25rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--line-dark);
+    border-radius: 8px;
+    background: var(--ink-2);
+  }
+  .field {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .form > .field {
+    grid-column: 1 / -1;
+  }
+  .field--qty input {
+    max-width: 9rem;
+  }
+  .field > label,
+  .field > legend {
+    font: 400 1.15rem/1 var(--f-serif);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0;
+  }
+  .field legend {
+    margin-bottom: 0.6rem;
+  }
+  .opt {
+    color: var(--on-dark-2);
+    text-transform: none;
+    font: 400 0.85rem var(--f-sans);
+    letter-spacing: 0;
+  }
+  input[type='text'],
+  input[type='number'],
+  textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid rgb(236 231 225 / 0.3);
+    border-radius: 0;
+    background: transparent;
+    caret-color: var(--rosa);
+    font-size: 1.1rem;
+    transition: border-color 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 6.5rem;
+    line-height: 1.5;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #8f8489;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--rosa);
+    box-shadow: 0 1px 0 var(--rosa);
+  }
+  [aria-invalid='true'] {
+    border-bottom-color: #e0708f !important;
+  }
+  .field__err {
+    color: #e88aa6;
+    font-size: 0.92rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border: 1px solid rgb(236 231 225 / 0.25);
+    border-radius: 999px;
+    font-weight: 500;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .chip:hover span {
+    border-color: var(--bone);
+  }
+  .chip input:checked + span {
+    background: var(--bone);
+    border-color: var(--bone);
+    color: var(--ink);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--rosa);
+    outline-offset: 3px;
+  }
+
+  .form__foot {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    padding-top: 0.5rem;
+  }
+  .form__note {
+    color: var(--on-dark-2);
+    font-size: 0.95rem;
+    max-width: 52ch;
+  }
+  .form__note:empty {
+    display: none;
+  }
+
+  @media (max-width: 62rem) {
+    .pedido__in {
+      grid-template-columns: 1fr;
+    }
+    .pedido__head {
+      position: static;
+    }
+  }
+  @media (max-width: 30rem) {
+    .form {
+      grid-template-columns: 1fr;
+    }
+    .form__send {
+      width: 100%;
+    }
+  }
+</style>

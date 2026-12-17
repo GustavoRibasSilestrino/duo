@@ -1,144 +1,99 @@
 ---
 import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
-import { instagramUrl, site } from '../config/site';
-
+import { site, instagramUrl } from '../config/site';
 const ig = instagramUrl();
-const links = [
-  { href: '#pecas', label: 'Peças' },
-  { href: '#monte', label: 'Monte a sua' },
-  { href: '#como-funciona', label: 'Como funciona' },
-  { href: '#quem-faz', label: 'Quem faz' },
-  { href: '#pedido', label: 'Pedir' },
-];
 ---
 
-<footer class="foot ground-ink">
-  <div class="container foot__grid">
-    <div class="foot__brand">
-      <Wordmark variant="reversed" class="foot__logo" label="DUO Personalizados" />
-      <p class="foot__slogan">
-        <span>2 corações,</span> <span>2 objetivos,</span> <span>1 propósito.</span>
-      </p>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__mark">
+      <Wordmark variant="reversed" label="DUO Personalizados" />
+      <p class="foot__slogan"><span class="script">{site.slogan}</span></p>
     </div>
 
-    <nav class="foot__nav" aria-label="Rodapé">
-      <ul>
-        {links.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
-        ))}
-      </ul>
+    <nav class="foot__links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/arara">Arara</a>
+      <a href="/#confeccao">Confecção</a>
+      <a href="/#quem-faz">Quem faz</a>
+      <a href="/#pedido">Pedir orçamento</a>
+      {
+        ig && (
+          <a href={ig} target="_blank" rel="noopener">
+            <Icon name="instagram" />
+            Instagram
+          </a>
+        )
+      }
     </nav>
 
-    <div class="foot__contact">
-      <a class="btn btn--primary" href="#pedido" data-wa-link>
-        <Icon name="chat" />
-        <span>Pedir no WhatsApp</span>
-      </a>
-      {ig && (
-        <a class="foot__ig" href={ig} rel="noopener" target="_blank">
-          <Icon name="instagram" />
-          <span>@{site.instagram.replace(/^@/, '')}</span>
-        </a>
-      )}
-    </div>
-  </div>
-
-  <div class="container foot__base">
-    <p>© {site.year} {site.name}. Feito por duas pessoas e dois corações.</p>
-    <a href="#topo">Voltar ao topo</a>
+    <p class="legend foot__base">
+      <span>{site.name}</span>
+      <span>Yasmin &amp; Gabriel · {site.year}</span>
+    </p>
   </div>
 </footer>
 
 <style>
   .foot {
-    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
-    border-top: 1.5px dashed var(--line-dark);
+    background: var(--ink);
+    border-top: 1px solid var(--line-dark);
+    padding-block: clamp(3.5rem, 7vw, 6rem) 2rem;
   }
-  .foot__grid {
+  .foot__in {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-    gap: clamp(1.5rem, 4vw, 4rem);
-    align-items: start;
+    grid-template-columns: 1fr auto;
+    gap: 3rem 2rem;
+    align-items: end;
   }
-  .foot :global(.foot__logo) {
-    height: clamp(3.4rem, 6vw, 4.6rem);
-    width: auto;
-    margin-bottom: 1rem;
+  .foot__mark :global(.wordmark) {
+    height: clamp(3.5rem, 8vw, 6.5rem);
   }
   .foot__slogan {
-    font: 700 clamp(1.15rem, 0.9rem + 1.2vw, 1.7rem) / 1.2 var(--f-display);
-    letter-spacing: -0.02em;
-    color: #fff;
-    text-wrap: balance;
+    margin-top: 1.25rem;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
   }
-  .foot__slogan span {
-    white-space: nowrap;
-  }
-  .foot__nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .foot__links {
     display: grid;
-    gap: 0.1rem;
+    gap: 0.35rem;
+    justify-items: end;
   }
-  .foot__nav a {
+  .foot__links a {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    font: 600 1rem/1 var(--f-display);
-    letter-spacing: -0.005em;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    color: var(--on-dark-2);
     text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .foot__links a:hover {
     color: var(--on-dark);
   }
-  .foot__nav a:hover {
-    color: #fff;
-    text-decoration: underline dashed;
-    text-decoration-color: var(--purple-hi);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-  }
-  .foot__contact {
-    display: grid;
-    gap: 1rem;
-    justify-items: start;
-  }
-  .foot__ig {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 2.75rem;
-    font-weight: 700;
-    color: #fff;
-  }
-  .foot__ig :global(svg) {
-    width: 1.4rem;
-    height: 1.4rem;
+  .foot__links svg {
+    width: 1.1rem;
+    height: 1.1rem;
   }
   .foot__base {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.75rem 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding-top: 1.25rem;
-    border-top: 1.5px dashed var(--line-dark);
-    font-size: 0.95rem;
-    color: var(--on-dark-soft);
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    color: var(--on-dark-2);
   }
-  .foot__base a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--on-dark);
-  }
-
-  @media (max-width: 52rem) {
-    .foot__grid {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 40rem) {
+    .foot__in {
+      grid-template-columns: 1fr;
     }
-    .foot {
-      padding-bottom: 6rem;
+    .foot__links {
+      justify-items: start;
+    }
+    .foot__base {
+      flex-direction: column;
     }
   }
 </style>
