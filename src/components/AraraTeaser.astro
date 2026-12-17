@@ -1,169 +1,174 @@
 ---
-import Icon from './Icon.astro';
-import Hanger from './Hanger.astro';
-import { shirts } from '../config/site';
+/**
+ * Prévia da arara na home, em formato de catálogo: título em script,
+ * grade numerada das peças, lista de nomes e assinatura.
+ */
+import { shirts, site } from '../config/site';
+
+const pad = (i: number) => `${String(i + 1).padStart(2, '0')}.`;
 ---
 
-<section class="teaser on-light" aria-labelledby="teaser-title">
-  <div class="wrap teaser__head">
-    <h2 class="teaser__title" id="teaser-title" data-reveal>
-      <span class="serif teaser__word">A arara</span>
-      <span class="script teaser__script">já feitas</span>
-    </h2>
-    <div class="teaser__side" data-reveal style="--d:1">
-      <p class="lede">
-        Peças reais que a DUO já estampou. Gostou de uma? Dá para pedir igual ou com a sua cara.
-      </p>
-      <a class="btn" href="/arara">
-        <span>Abrir a arara</span>
-        <Icon name="arrow-right" />
-      </a>
-    </div>
-  </div>
+<section class="cat" id="arara" aria-labelledby="cat-title">
+  <div class="cat__in">
+    <p class="cat__label">{site.name}</p>
+    <h2 class="cat__title" id="cat-title" data-reveal>Já estampadas</h2>
 
-  <a class="rail" href="/arara" aria-label="Abrir a arara com as camisetas já feitas">
-    <span class="rail__bar" aria-hidden="true"></span>
-    <ul class="rail__row" role="list">
+    <ul class="cat__grid" role="list">
       {
         shirts.map((s, i) => (
-          <li class="rail__item" style={`--i:${i}`}>
-            <Hanger class="rail__hanger" />
-            <img src={s.image} width={s.width} height={s.height} alt={s.name} loading="eager" decoding="async" />
+          <li class="cat__item" data-reveal style={`--d:${i % 3}`}>
+            <a class="cat__link" href={`/arara#${s.id}`}>
+              <span class="cat__n" aria-hidden="true">
+                {pad(i)}
+              </span>
+              <img src={s.image} width={s.width} height={s.height} alt="" loading="eager" decoding="async" />
+              <span class="sr-only">{s.name}, ver na arara</span>
+            </a>
           </li>
         ))
       }
     </ul>
-  </a>
+
+    <p class="cat__list" aria-hidden="true">
+      {shirts.map((s, i) => <span>{`${pad(i)}${s.name}`}</span>)}
+    </p>
+
+    <a class="cat__more" href="/arara">Ver todas na arara</a>
+
+    <p class="cat__sign" aria-hidden="true">DUO Personalizados</p>
+  </div>
 </section>
 
 <style>
-  .teaser {
-    position: relative;
-    background:
-      radial-gradient(90% 70% at 50% 35%, #e6e1da 0%, var(--wall) 55%, var(--wall-2) 100%);
-    color: var(--on-light);
-    padding-block: clamp(5rem, 9vw, 8rem) 0;
-    overflow: hidden;
+  .cat {
+    background: #eeece8;
+    color: var(--roxo);
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
   }
-  .teaser__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 2rem 4rem;
-  }
-  .teaser__title {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    font-size: inherit;
-  }
-  .teaser__word {
-    font-size: clamp(3.4rem, 8.4vw, 8.5rem);
-    color: var(--on-light);
-  }
-  .teaser__script {
-    font-size: clamp(2.4rem, 4.6vw, 4.75rem);
-    margin: 0 0 -0.4em 0.2em;
-    transform: rotate(-4deg);
-    position: relative;
-    z-index: 1;
-  }
-  .teaser__side {
-    display: grid;
-    justify-items: start;
-    gap: 1.5rem;
-    padding-bottom: 0.5rem;
-  }
-
-  /* a arara em vista frontal: cano, cabides e as camisetas */
-  .rail {
-    position: relative;
-    display: block;
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding-inline: var(--gutter);
-    text-decoration: none;
-    border-radius: 0;
-  }
-  .rail__bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0.55rem;
-    height: 10px;
-    background: linear-gradient(180deg, #f4f2ef 0%, #a8a39d 45%, #6f6a65 100%);
-    box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.35);
-  }
-  .rail__row {
-    position: relative;
-    list-style: none;
-    margin: 0 auto;
-    padding: 0;
-    width: min(100%, 76rem);
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(0.25rem, 1.5vw, 1.5rem);
-  }
-  .rail__item {
+  .cat__in {
+    width: min(100% - 2.5rem, 62rem);
+    margin-inline: auto;
     display: grid;
     justify-items: center;
-    transform-origin: 50% 0.6rem;
-    transition: transform 0.8s var(--ease-out);
+    text-align: center;
   }
-  /* o cabide fica por dentro da camiseta: só o gancho aparece acima da gola */
-  .rail__item :global(.rail__hanger) {
-    position: relative;
-    z-index: 0;
-    width: 66%;
-    margin-bottom: -19%;
+  .cat__label {
+    justify-self: start;
+    margin: 0 0 0 4%;
+    font: 500 0.875rem/1 var(--f-sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
-  .rail__item img {
-    position: relative;
-    z-index: 1;
+  .cat__title {
+    margin: clamp(1rem, 2vw, 1.75rem) 0 0;
+    font: 400 clamp(4rem, 11vw, 8.5rem) / 1.1 var(--f-script);
+    color: var(--roxo);
+  }
+
+  /* grade: 3 colunas, a segunda linha centralizada */
+  .cat__grid {
+    list-style: none;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    padding: 0;
     width: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
+  }
+  .cat__item {
+    grid-column: span 2;
+  }
+  .cat__item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  /* numeração desencontrada, como num catálogo montado à mão */
+  .cat__item:nth-child(3) {
+    margin-top: 1.25rem;
+  }
+  .cat__link {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    color: inherit;
+    text-decoration: none;
+  }
+  .cat__n {
+    padding-left: 12%;
+    font: 400 1.0625rem/1 var(--f-sans);
+  }
+  .cat__link img {
+    width: 82%;
     height: auto;
-    filter: drop-shadow(0 26px 22px rgb(40 24 20 / 0.32));
+    justify-self: center;
+    filter: drop-shadow(0 16px 14px rgb(40 24 20 / 0.16));
     transition:
-      transform 0.7s var(--ease-out),
-      filter 0.5s var(--ease-out);
+      transform 0.6s var(--ease-out),
+      filter 0.6s var(--ease-out);
   }
-  /* a camiseta sob o mouse cresce e acende; as outras apagam */
-  .rail__item {
-    position: relative;
-  }
-  .rail__item img {
-    transform-origin: 50% 8%;
-  }
-  .rail__row:hover .rail__item img {
-    filter: brightness(0.7) saturate(0.55) drop-shadow(0 20px 18px rgb(40 24 20 / 0.2));
-  }
-  .rail__row .rail__item:hover {
-    z-index: 2;
-  }
-  .rail__row .rail__item:hover img {
-    filter: brightness(1.04) drop-shadow(0 40px 34px rgb(40 24 20 / 0.45));
-    transform: translateY(-6px) scale(1.16);
-  }
-  .rail:focus-visible {
-    outline-offset: -6px;
-  }
-
-  /* chão */
-  .teaser::after {
-    content: '';
-    display: block;
-    height: clamp(3rem, 6vw, 5rem);
-  }
-
-  @media (max-width: 62rem) {
-    .teaser__head {
-      grid-template-columns: 1fr;
+  /* a peça sob o cursor vem à frente; as outras recuam */
+  @media (hover: hover) {
+    .cat__grid:hover .cat__link img {
+      filter: brightness(0.82) saturate(0.6) drop-shadow(0 12px 10px rgb(40 24 20 / 0.1));
+    }
+    .cat__grid .cat__link:hover img {
+      transform: translateY(-6px) scale(1.08);
+      filter: drop-shadow(0 30px 26px rgb(40 24 20 / 0.3));
     }
   }
+  .cat__link:focus-visible {
+    outline: 2px solid var(--roxo);
+    outline-offset: 6px;
+  }
+
+  .cat__list {
+    margin: clamp(3.5rem, 7vw, 5.5rem) 0 0;
+    max-width: 44rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.1rem 0.6rem;
+    font: 400 clamp(1rem, 1.6vw, 1.3rem) / 1.25 var(--f-sans);
+    text-transform: uppercase;
+  }
+  .cat__more {
+    margin-top: 2rem;
+    font: 500 0.9375rem/1 var(--f-sans);
+    color: var(--roxo);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+    padding: 0.75rem 0.5rem;
+  }
+  .cat__more:hover {
+    text-decoration-thickness: 2px;
+  }
+  .cat__sign {
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    font: 400 clamp(2rem, 3.4vw, 2.75rem) / 1 var(--f-script);
+    color: var(--on-light);
+  }
+
   @media (max-width: 40rem) {
-    .rail__row {
-      width: 160%;
-      margin-left: -10%;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    .cat__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cat__item,
+    .cat__item:nth-child(4) {
+      grid-column: auto;
+    }
+    .cat__item:nth-child(3) {
+      margin-top: 0;
+    }
+    .cat__item:nth-child(even) {
+      margin-top: 1.25rem;
+    }
+    .cat__item:nth-child(5) {
+      grid-column: 1 / -1;
+      width: 50%;
+      justify-self: center;
+    }
+    .cat__n {
+      padding-left: 4%;
     }
   }
 </style>

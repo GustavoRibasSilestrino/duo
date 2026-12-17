@@ -1,6 +1,6 @@
 /**
  * A arara: camisetas penduradas de lado num cano em perspectiva.
- * Passar o mouse ou o dedo escolhe a peça mais próxima, que gira de frente.
+ * A peça que está exatamente sob o mouse ou o dedo gira de frente.
  */
 import { sendWhatsApp } from './site';
 
@@ -49,13 +49,14 @@ if (stage && scene && data.length) {
       let ry = IDLE_RY;
       let tz = 0;
       if (sel !== null) {
+        // afastamentos calculados para a peça de frente nunca cruzar o plano das vizinhas
         if (i === sel) {
           ry = FRONT_RY;
-          tz = W * 0.6;
+          tz = W * 0.45;
         } else if (i > sel) {
           x += W * 0.62;
         } else {
-          x -= W * 0.18;
+          x -= W * 0.55;
         }
       }
       p.style.setProperty('--x', String(Math.round(x)));
@@ -79,18 +80,10 @@ if (stage && scene && data.length) {
     spot();
   }
 
-  function nearest(clientX: number): number {
-    const x = clientX - stage!.getBoundingClientRect().left;
-    let best = 0;
-    let d = Infinity;
-    centers.forEach((c, i) => {
-      const dd = Math.abs(c - x);
-      if (dd < d) {
-        d = dd;
-        best = i;
-      }
-    });
-    return best;
+  /** A peça que está de fato sob o ponto (o navegador já considera o 3D). */
+  function pieceAt(x: number, y: number): number {
+    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-piece]');
+    return el ? pieces.indexOf(el as HTMLButtonElement) : -1;
   }
 
   function render() {
@@ -170,14 +163,24 @@ if (stage && scene && data.length) {
   /* ---------- mouse e dedo ---------- */
   stage.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse' || e.buttons || e.pointerType === 'touch' || e.pointerType === 'pen') {
-      setActive(nearest(e.clientX));
+      const i = pieceAt(e.clientX, e.clientY);
+      if (i >= 0) setActive(i);
     }
   });
   stage.addEventListener('pointerdown', (e) => {
     stage.classList.add('is-touched');
-    setActive(nearest(e.clientX));
+    const i = pieceAt(e.clientX, e.clientY);
+    if (i >= 0) setActive(i);
   });
   stage.addEventListener('pointerenter', () => stage.classList.add('is-touched'));
+
+  /* link direto para uma peça: /arara#id */
+  const fromHash = () => {
+    const i = data.findIndex((s) => `#${s.id}` === location.hash);
+    if (i >= 0) setActive(i);
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
 
   /* ---------- teclado ---------- */
   pieces.forEach((p, i) => {
@@ -206,14 +209,14 @@ if (stage && scene && data.length) {
   $('[data-buy]')?.addEventListener('click', () => {
     const s = data[active];
     sendWhatsApp(
-      `Oi, DUO! Vi na arara do site a camiseta "${s.name}" e quero uma igual, tamanho ${size_()}. Pode me passar o valor e o prazo?`,
+      `Olá, DUO! Vi no site a camiseta "${s.name}" e gostaria de pedir uma igual, tamanho ${size_()}. Poderia me informar valor e prazo?`,
       note,
     );
   });
   $('[data-buy-custom]')?.addEventListener('click', () => {
     const s = data[active];
     sendWhatsApp(
-      `Oi, DUO! Gostei da camiseta "${s.name}" da arara do site e quero uma parecida, com a minha cara (tamanho ${size_()}). Posso contar a ideia?`,
+      `Olá, DUO! Gostei da camiseta "${s.name}" no site e gostaria de uma versão personalizada, tamanho ${size_()}. Posso explicar a ideia?`,
       note,
     );
   });

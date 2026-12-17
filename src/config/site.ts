@@ -8,7 +8,7 @@ export const site = {
   short: 'DUO',
   slogan: '2 corações, 2 objetivos, 1 propósito',
   description:
-    'Estampas personalizadas em camisetas, ecobags, bolsas e copos, do seu jeito. Veja as peças que a DUO já estampou e peça a sua pelo WhatsApp. DUO Personalizados, de Yasmin e Gabriel.',
+    'Estamparia personalizada de camisetas, ecobags, bolsas e copos. Conheça as peças já estampadas pela DUO e solicite seu orçamento pelo WhatsApp.',
   year: 2026,
 
   /** PREENCHA: WhatsApp com DDD. Pode ter máscara. Exemplo: '11 91234-5678'. */

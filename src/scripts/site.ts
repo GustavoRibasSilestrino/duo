@@ -16,7 +16,7 @@ export const cfg: { wa: string; ig: string } = (() => {
 export async function sendWhatsApp(message: string, note?: HTMLElement | null): Promise<void> {
   if (cfg.wa) {
     window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    if (note) note.textContent = 'Abrimos o WhatsApp com a sua mensagem pronta.';
+    if (note) note.textContent = 'O WhatsApp foi aberto com a sua mensagem.';
     return;
   }
   let copied = false;
@@ -28,7 +28,7 @@ export async function sendWhatsApp(message: string, note?: HTMLElement | null): 
   }
   if (note)
     note.textContent = copied
-      ? 'O WhatsApp da DUO ainda não foi configurado no site. Copiamos a sua mensagem para você colar quando tiver o número.'
+      ? 'O WhatsApp da DUO ainda não foi configurado no site. A sua mensagem foi copiada.'
       : 'O WhatsApp da DUO ainda não foi configurado no site.';
 }
 
@@ -121,9 +121,9 @@ if (form) {
     const qtd = Math.max(1, parseInt(String(data.get('qtd') || '1'), 10) || 1);
     const ideia = String(data.get('ideia') || '').trim();
     const lines = [
-      `Oi, DUO! Aqui é ${n}.`,
-      `Quero um orçamento: ${qtd} ${peca.toLowerCase()}${qtd > 1 ? 's' : ''}.`,
-      ideia ? `A ideia: ${ideia}` : '',
+      `Olá, DUO! Meu nome é ${n}.`,
+      `Gostaria de um orçamento para ${qtd} ${peca.toLowerCase()}${qtd > 1 ? 's' : ''}.`,
+      ideia ? `Projeto: ${ideia}` : '',
     ].filter(Boolean);
     sendWhatsApp(lines.join('\n'), note);
   });

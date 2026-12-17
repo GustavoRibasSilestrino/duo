@@ -7,8 +7,8 @@ const details = [
     cx: 50,
     cy: 33,
     zoom: 300,
-    title: 'DUO no peito',
-    text: 'O logo estampado no centro, com a estrela logo abaixo.',
+    title: 'Logo e estrela',
+    text: 'Logotipo centralizado no peito, com a estrela logo abaixo.',
   },
   {
     img: '/pecas/duo-02.webp',
@@ -17,8 +17,8 @@ const details = [
     cx: 50,
     cy: 30,
     zoom: 300,
-    title: 'Café sobre areia',
-    text: 'A mesma arte em tom escuro, na camiseta clara.',
+    title: 'Estampa em café',
+    text: 'A mesma arte em tom escuro, aplicada sobre a camiseta clara.',
   },
   {
     img: '/pecas/duo-04.webp',
@@ -27,16 +27,9 @@ const details = [
     cx: 50,
     cy: 29,
     zoom: 340,
-    title: 'Só o nome',
-    text: 'Pequeno e centralizado, para quem prefere menos.',
+    title: 'Assinatura discreta',
+    text: 'Apenas o nome, em tamanho reduzido e centralizado.',
   },
-];
-
-const steps = [
-  { n: 'I', title: 'Você conta a ideia', text: 'Pelo WhatsApp: o que quer estampar, em qual peça e quantas.' },
-  { n: 'II', title: 'A gente desenha', text: 'A arte e as cores chegam para você aprovar antes de tudo.' },
-  { n: 'III', title: 'Mão na massa', text: 'A estampa só sai depois do seu ok.' },
-  { n: 'IV', title: 'Pronta para vestir', text: 'A entrega a gente combina direto com você.' },
 ];
 ---
 
@@ -44,11 +37,11 @@ const steps = [
   <div class="wrap">
     <header class="conf__head">
       <h2 class="conf__title" id="conf-title" data-reveal>
-        <span class="serif conf__word">Peça por peça</span>
-        <span class="script conf__script">a gente estampa</span>
+        <span class="serif conf__word">Em detalhe</span>
+        <span class="script conf__script">nossas estampas</span>
       </h2>
       <p class="lede" data-reveal style="--d:1">
-        Cada estampa da DUO é pensada para quem vai vestir: a arte, as cores e o lugar certo na peça. Chegue perto.
+        Arte, cores e posicionamento definidos para cada projeto. Veja de perto algumas peças já estampadas pela DUO.
       </p>
     </header>
 
@@ -74,20 +67,6 @@ const steps = [
         ))
       }
     </ul>
-
-    <ol class="conf__steps" role="list" aria-label="Como funciona">
-      {
-        steps.map((s, i) => (
-          <li class="step" data-reveal style={`--d:${i}`}>
-            <span class="serif step__n" aria-hidden="true">
-              {s.n}
-            </span>
-            <h3 class="serif step__title">{s.title}</h3>
-            <p class="step__text">{s.text}</p>
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </section>
 
@@ -173,51 +152,9 @@ const steps = [
     max-width: 30ch;
   }
 
-  /* como funciona */
-  .conf__steps {
-    list-style: none;
-    margin: clamp(5rem, 10vw, 9rem) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--line-dark);
-  }
-  .step {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    padding: 1.75rem 1.5rem 0 0;
-  }
-  .step + .step {
-    padding-left: 1.5rem;
-    border-left: 1px solid var(--line-dark);
-  }
-  .step__n {
-    font-size: 3.2rem;
-    color: var(--lilas);
-    line-height: 1;
-  }
-  .step__title {
-    font-size: 1.75rem;
-    line-height: 0.95;
-    color: var(--bone);
-  }
-  .step__text {
-    color: var(--on-dark-2);
-    max-width: 26ch;
-  }
-
   @media (max-width: 62rem) {
     .conf__head {
       grid-template-columns: 1fr;
-    }
-    .conf__steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 2.5rem;
-    }
-    .step:nth-child(3) {
-      padding-left: 0;
-      border-left: 0;
     }
   }
   @media (max-width: 40rem) {
@@ -236,22 +173,6 @@ const steps = [
     }
     .detail__title {
       font-size: 1.35rem;
-    }
-    .conf__steps {
-      grid-template-columns: 1fr;
-      row-gap: 0;
-    }
-    .step,
-    .step + .step {
-      grid-template-columns: 3.5rem 1fr;
-      column-gap: 0.75rem;
-      padding: 1.25rem 0;
-      border-left: 0;
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .step__n {
-      grid-row: span 2;
-      font-size: 2.4rem;
     }
   }
 </style>

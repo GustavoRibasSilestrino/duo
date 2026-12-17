@@ -8,11 +8,11 @@ import { products } from '../config/site';
     <div class="pedido__head">
       <h2 class="pedido__title" id="pedido-title" data-reveal>
         <span class="serif pedido__word">Peça a sua</span>
-        <span class="script pedido__script">vamos criar</span>
+        <span class="script pedido__script">orçamento</span>
       </h2>
       <p class="lede" data-reveal style="--d:1">
-        Conte o que você imagina. A mensagem já sai pronta no WhatsApp da DUO, e a gente responde com a arte e o
-        orçamento.
+        Descreva o seu projeto. A mensagem é enviada pronta para o WhatsApp da DUO, e retornamos
+        com a proposta de arte e o orçamento.
       </p>
     </div>
 
@@ -20,11 +20,11 @@ import { products } from '../config/site';
       <div class="field">
         <label for="f-nome">Seu nome</label>
         <input id="f-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required />
-        <p class="field__err" id="f-nome-err" hidden>Escreva seu nome para a gente saber com quem fala.</p>
+        <p class="field__err" id="f-nome-err" hidden>Informe seu nome para continuar.</p>
       </div>
 
       <fieldset class="field">
-        <legend>O que você quer</legend>
+        <legend>Produto</legend>
         <div class="chips">
           {
             products.map((p, i) => (
@@ -38,12 +38,12 @@ import { products } from '../config/site';
       </fieldset>
 
       <div class="field field--qty">
-        <label for="f-qtd">Quantas peças</label>
+        <label for="f-qtd">Quantidade</label>
         <input id="f-qtd" name="qtd" type="number" inputmode="numeric" min="1" max="9999" value="1" />
       </div>
 
       <div class="field field--wide">
-        <label for="f-ideia">Conta a ideia <span class="opt">(opcional)</span></label>
+        <label for="f-ideia">Descrição do projeto <span class="opt">(opcional)</span></label>
         <textarea
           id="f-ideia"
           name="ideia"
